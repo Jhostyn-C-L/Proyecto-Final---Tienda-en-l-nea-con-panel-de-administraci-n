@@ -1,0 +1,33 @@
+const mongoose = require('mongoose')
+
+//Este es el esquema del usuario con nombre, email unico y contraseña
+const usuarioSchema = new mongoose.Schema({
+    nombre: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true
+    },
+    password: {
+        type: String,
+        required: true
+    },
+    rol: {
+        type: String,
+        enum: ['cliente', 'admin'],
+        default: 'cliente'
+    },
+    fechaRegistro: {
+        type: Date,
+        default: Date.now
+    }
+})
+
+//Aqui se exporta el modelo para usarlo en los controladores
+module.exports = mongoose.model('Usuario', usuarioSchema)
