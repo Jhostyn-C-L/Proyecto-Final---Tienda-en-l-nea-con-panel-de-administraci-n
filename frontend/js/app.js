@@ -1,3 +1,4 @@
+//Direccion del backend (debe estar corriendo con npm run dev)
 const API = 'http://localhost:3000'
 
 let token = localStorage.getItem('token') || ''
@@ -29,6 +30,7 @@ function mostrarSeccion(id) {
     const secciones = [
         'seccioncatalogo',
         'seccioncarrito',
+        'secciondetalle',
         'seccionpedidos',
         'seccionacceso',
         'seccionadmin'
@@ -87,7 +89,7 @@ async function cargarProductos() {
         mostrarProductos()
         cargarCategorias()
     } catch (error) {
-        $('listaProductos').textContent = error.message
+        $('listaproductos').textContent = error.message
     }
 }
 
@@ -113,17 +115,13 @@ function mostrarProductos() {
             <p>Categoría: ${escapar(producto.categoria)}</p>
             <p>Stock: ${producto.stock}</p>
             <button class="botondetalle">Ver detalle</button>
-            <button class="botongregar" ${producto.stock <= 0 ? 'disabled' : ''}>
+            <button class="botonagregar" ${producto.stock <= 0 ? 'disabled' : ''}>
                 Agregar al carrito
             </button>
         `
 
         tarjeta.querySelector('.botondetalle').addEventListener('click', () => {
-            alert(
-                `${producto.nombre}\n\n${producto.descripcion}\n` +
-                `Precio: RD$ ${Number(producto.precio).toFixed(2)}\n` +
-                `Stock disponible: ${producto.stock}`
-            )
+            mostrarDetalle(producto)
         })
 
         tarjeta.querySelector('.botonagregar').addEventListener('click', () => {
@@ -134,8 +132,36 @@ function mostrarProductos() {
     })
 }
 
+//Aqui se muestra el detalle de un producto: foto, descripcion, precio, stock y boton para agregar
+function mostrarDetalle(producto) {
+    const contenedor = $('contenidodetalle')
+
+    contenedor.innerHTML = `
+        <img src="${escapar(producto.imagen)}" alt="${escapar(producto.nombre)}"
+             onerror="this.src='https://placehold.co/400x300?text=Producto'">
+        <div>
+            <h3>${escapar(producto.nombre)}</h3>
+            <p>${escapar(producto.descripcion)}</p>
+            <p><strong>RD$ ${Number(producto.precio).toFixed(2)}</strong></p>
+            <p>Categoría: ${escapar(producto.categoria)}</p>
+            <p>Stock disponible: ${producto.stock}</p>
+            <button class="botonagregar" ${producto.stock <= 0 ? 'disabled' : ''}>Agregar al carrito</button>
+        </div>
+    `
+
+    contenedor.querySelector('.botonagregar').addEventListener('click', () => {
+        agregarAlCarrito(producto)
+    })
+
+    mostrarSeccion('secciondetalle')
+}
+
 function cargarCategorias() {
     const selector = $('filtrocategoria')
+
+    //Si hay una busqueda o un filtro activo no se reconstruye la lista, para no perder las demas categorias
+    if (selector.value || $('buscarproducto').value.trim()) return
+
     const seleccionActual = selector.value
     const categorias = [...new Set(productos.map(p => p.categoria))]
 
@@ -225,7 +251,7 @@ function mostrarCarrito() {
         contenedor.appendChild(fila)
     })
 
-    $('totalCarrito').textContent = total.toFixed(2)
+    $('totalcarrito').textContent = total.toFixed(2)
 }
 
 async function realizarPedido() {
@@ -263,35 +289,35 @@ async function realizarPedido() {
 
 // Aqui se manejan tanto el registro como el inicio de sesión
 
-$('formRegistro').addEventListener('submit', async evento => {
+$('formregistro').addEventListener('submit', async evento => {
     evento.preventDefault()
 
     try {
         const datos = await peticion('/auth/registro', {
             method: 'POST',
             body: JSON.stringify({
-                nombre: $('registroNombre').value.trim(),
-                email: $('registroEmail').value.trim(),
-                password: $('registroPassword').value
+                nombre: $('registronombre').value.trim(),
+                email: $('registroemail').value.trim(),
+                password: $('registropassword').value
             })
         })
 
         alert(datos.mensaje || 'Cuenta creada correctamente.')
-        $('formRegistro').reset()
+        $('formregistro').reset()
     } catch (error) {
         alert(error.message)
     }
 })
 
-$('formLogin').addEventListener('submit', async evento => {
+$('formlogin').addEventListener('submit', async evento => {
     evento.preventDefault()
 
     try {
         const datos = await peticion('/auth/login', {
             method: 'POST',
             body: JSON.stringify({
-                email: $('loginEmail').value.trim(),
-                password: $('loginPassword').value
+                email: $('loginemail').value.trim(),
+                password: $('loginpassword').value
             })
         })
 
@@ -302,7 +328,7 @@ $('formLogin').addEventListener('submit', async evento => {
         localStorage.setItem('usuario', JSON.stringify(usuario))
 
         actualizarUsuario()
-        $('formLogin').reset()
+        $('formlogin').reset()
         mostrarSeccion('seccioncatalogo')
         alert('El inicio de sesión fue correcto')
     } catch (error) {
@@ -366,17 +392,17 @@ async function cargarMisPedidos() {
 
 // Aqui se manjea la administracion de productos
 
-$('formProducto').addEventListener('submit', async evento => {
+$('formularioproducto').addEventListener('submit', async evento => {
     evento.preventDefault()
 
     try {
         const nuevoProducto = {
-            nombre: $('productoNombre').value.trim(),
-            descripcion: $('productoDescripcion').value.trim(),
-            precio: Number($('productoPrecio').value),
-            categoria: $('productoCategoria').value.trim(),
-            stock: Number($('productoStock').value),
-            imagen: $('productoImagen').value.trim()
+            nombre: $('nombreproducto').value.trim(),
+            descripcion: $('productodescripcion').value.trim(),
+            precio: Number($('productoprecio').value),
+            categoria: $('productocategoria').value.trim(),
+            stock: Number($('productostock').value),
+            imagen: $('productoimagen').value.trim()
         }
 
         const datos = await peticion('/productos', {
@@ -385,7 +411,7 @@ $('formProducto').addEventListener('submit', async evento => {
         })
 
         alert(datos.mensaje || 'El producto fue creado correctamente')
-        $('formProducto').reset()
+        $('formularioproducto').reset()
         await cargarProductos()
         await cargarAdminProductos()
     } catch (error) {
@@ -406,7 +432,9 @@ async function cargarAdminProductos() {
             fila.className = 'fila-admin'
 
             fila.innerHTML = `
-                <span>${escapar(producto.nombre)} - RD$ ${Number(producto.precio).toFixed(2)}</span>
+                <img class="miniatura" src="${escapar(producto.imagen)}" alt="${escapar(producto.nombre)}"
+                     onerror="this.src='https://placehold.co/60x45?text=Foto'">
+                <span>${escapar(producto.nombre)} - RD$ ${Number(producto.precio).toFixed(2)} - Stock: ${producto.stock}</span>
                 <div>
                     <button class="btnEditar">Editar</button>
                     <button class="btnEliminar">Eliminar</button>
@@ -498,6 +526,7 @@ async function cargarAdminPedidos() {
 
             fila.innerHTML = `
                 <p><strong>Cliente:</strong> ${escapar(cliente)}</p>
+                <p><strong>Productos:</strong> ${pedido.items.map(item => `${escapar(item.nombre)} x ${item.cantidad}`).join(', ')}</p>
                 <p><strong>Total:</strong> RD$ ${Number(pedido.total).toFixed(2)}</p>
                 <p><strong>Fecha:</strong> ${new Date(pedido.fecha).toLocaleString('es-DO')}</p>
                 <label>Estado del pedido:</label>
@@ -542,7 +571,7 @@ $('botoncatalogo').addEventListener('click', () => {
 })
 
 $('botoncarrito').addEventListener('click', () => {
-    mostrarSeccion('seccionCarrito')
+    mostrarSeccion('seccioncarrito')
     mostrarCarrito()
 })
 
@@ -561,7 +590,7 @@ $('botonacceso').addEventListener('click', () => {
     mostrarSeccion('seccionacceso')
 })
 
-$('btnCerrarSesion').addEventListener('click', cerrarSesion)
+$('botoncerrarsesion').addEventListener('click', cerrarSesion)
 
 $('botonadmin').addEventListener('click', async () => {
     if (!token || usuario?.rol !== 'admin') {
@@ -569,20 +598,24 @@ $('botonadmin').addEventListener('click', async () => {
         return
     }
 
-    mostrarSeccion('seccionAdmin')
+    mostrarSeccion('seccionadmin')
     await cargarAdminProductos()
     await cargarAdminPedidos()
 })
 
-$('btnBuscar').addEventListener('click', cargarProductos)
+$('botonbuscar').addEventListener('click', cargarProductos)
 
-$('buscarProducto').addEventListener('keydown', evento => {
+$('buscarproducto').addEventListener('keydown', evento => {
     if (evento.key === 'Enter') cargarProductos()
 })
 
-$('filtroCategoria').addEventListener('change', cargarProductos)
+$('filtrocategoria').addEventListener('change', cargarProductos)
 
-$('btnComprar').addEventListener('click', realizarPedido)
+$('botoncomprar').addEventListener('click', realizarPedido)
+
+$('botonvolver').addEventListener('click', () => {
+    mostrarSeccion('seccioncatalogo')
+})
 
 // El inicio 
 

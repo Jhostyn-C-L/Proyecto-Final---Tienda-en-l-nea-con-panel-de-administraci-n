@@ -1,7 +1,7 @@
 {
-  "name": "practica-8-api-productos-jwt",
+  "name": "tienda-en-linea-backend",
   "version": "1.0.0",
-  "description": "Práctica 8 - API REST de productos con MVC y autenticación JWT",
+  "description": "Backend de la tienda en linea con panel de administracion (Node.js, Express, MongoDB y JWT)",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
@@ -15,5 +15,8 @@
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
   }
 }

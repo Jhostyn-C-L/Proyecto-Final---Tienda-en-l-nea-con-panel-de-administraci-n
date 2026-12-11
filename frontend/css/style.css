@@ -124,7 +124,7 @@ form {
     gap: 12px;
 }
 
-#seccionCarrito,#seccionPedidos,#seccionAdmin {
+#seccioncarrito, #seccionpedidos, #seccionadmin, #secciondetalle {
     background: white;
     padding: 22px;
     border-radius: 10px;
@@ -165,4 +165,26 @@ button{
 
 button:hover { 
 background-color: #444;
+}
+
+.miniatura {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+#contenidodetalle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+#contenidodetalle img {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 8px;
+    object-fit: cover;
 }

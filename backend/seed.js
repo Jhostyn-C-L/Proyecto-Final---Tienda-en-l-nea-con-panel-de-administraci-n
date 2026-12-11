@@ -4,12 +4,16 @@ const bcrypt = require('bcryptjs')
 const Producto = require('./models/Producto')
 const Usuario = require('./models/Usuario')
 const Pedido = require('./models/Pedido')
+
+//Aqui estan los productos de prueba (con imagen por URL publica)
 const productos = [
-    { nombre: 'Mouse inalambrico', descripcion: 'Mouse optico con 6 botones',
-      precio: 850, categoria: 'accesorios', stock: 20, imagen: 'https://placehold.co/600x400?text=Mouse'},
-       {
+    {
+        nombre: 'Mouse inalambrico', descripcion: 'Mouse optico con 6 botones',
+        precio: 850, categoria: 'accesorios', stock: 20, imagen: 'https://placehold.co/600x400?text=Mouse'
+    },
+    {
         nombre: 'Teclado mecánico', descripcion: 'Teclado mecánico cómodo para escribir y jugar.',
-        precio: 1850, categoria: 'accesorios', stock: 15,  imagen: 'https://placehold.co/600x400?text=Teclado'
+        precio: 1850, categoria: 'accesorios', stock: 15, imagen: 'https://placehold.co/600x400?text=Teclado'
     },
     {
         nombre: 'Monitor 24 pulgadas', descripcion: 'Monitor Full HD para trabajo y entretenimiento.',
@@ -21,13 +25,14 @@ const productos = [
     },
     {
         nombre: 'Audífonos Bluetooth', descripcion: 'Audífonos inalámbricos con sonido estéreo.',
-        precio: 1450,  categoria: 'audio',  stock: 12,  imagen: 'https://placehold.co/600x400?text=Audifonos'
+        precio: 1450, categoria: 'audio', stock: 12, imagen: 'https://placehold.co/600x400?text=Audifonos'
     },
     {
         nombre: 'Disco SSD 500 GB', descripcion: 'Unidad de estado sólido para mejorar el rendimiento.',
-        precio: 3200,   categoria: 'almacenamiento',  stock: 10,  imagen: 'https://placehold.co/600x400?text=SSD'
+        precio: 3200, categoria: 'almacenamiento', stock: 10, imagen: 'https://placehold.co/600x400?text=SSD'
     }
 ]
+
 const sembrar = async () => {
     try {
         if (!process.env.MONGODB_URI) {
@@ -35,32 +40,35 @@ const sembrar = async () => {
         }
         await mongoose.connect(process.env.MONGODB_URI)
         console.log('Conectado a MongoDB.')
-        // Borrar datos anteriores
+
+        //Borrar los datos anteriores para que no se dupliquen al ejecutarlo varias veces
         await Pedido.deleteMany({})
         await Producto.deleteMany({})
         await Usuario.deleteMany({})
 
-        // Para insertar los productos de prueba
+        //Para insertar los productos de prueba
         await Producto.insertMany(productos)
 
-        // Para crear contraseñas cifrada
-        const passwordAdmin = await bcrypt.hash('JCAdmin123!', 10)
-        const passwordCliente = await bcrypt.hash('MLCliente123!', 10)
+        //Para crear las contraseñas cifradas (las mismas que aparecen en el README y en el informe)
+        const passwordAdmin = await bcrypt.hash('Admin123!', 10)
+        const passwordCliente = await bcrypt.hash('Cliente123!', 10)
 
-        // Para crear las cuentas de prueba
-        await Usuario.create([{
-            nombre: 'Administrador',
-            email: 'admin@tienda.com',
-            password: passwordAdmin,
-            rol: 'admin'
-        },
-        {
-            nombre: 'Cliente de prueba',
-            email: 'cliente@tienda.com',
-            password: passwordCliente,
-            rol: 'cliente'
-        }
-    ])
+        //Para crear las cuentas de prueba
+        await Usuario.create([
+            {
+                nombre: 'Administrador',
+                email: 'admin@tienda.com',
+                password: passwordAdmin,
+                rol: 'admin'
+            },
+            {
+                nombre: 'Cliente de prueba',
+                email: 'cliente@tienda.com',
+                password: passwordCliente,
+                rol: 'cliente'
+            }
+        ])
+
         console.log('Datos de prueba creados')
         console.log('Productos creados:', productos.length)
         console.log('Administrador: admin@tienda.com')
@@ -73,4 +81,5 @@ const sembrar = async () => {
         console.log('Conexión a MongoDB cerrada')
     }
 }
+
 sembrar()

@@ -4,7 +4,7 @@ const router = express.Router()
 const pedidoController = require('../controllers/pedidoController')
 const {verificarToken, verificarAdmin} = require('../middlewares/auth')
 
-//Aqui estan las operaciones del cliente
+//Aqui estan las operaciones del cliente (requieren iniciar sesion)
 router.post('/', verificarToken, pedidoController.crearPedido)
 router.get('/mis-pedidos', verificarToken, pedidoController.misPedidos)
 
