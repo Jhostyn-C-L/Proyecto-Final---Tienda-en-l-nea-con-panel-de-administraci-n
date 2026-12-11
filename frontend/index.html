@@ -1,0 +1,79 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">    
+   <link rel="stylesheet" href="styles.css">
+    <title> Mi tienda en linea</title>
+</head>
+<body>
+    <header class="encabezado">
+    <h1> Mi tienda en linea </h1>
+    <nav>
+        <button id="botoncatalogo">Catálogo</button>
+        <button id="botoncarrito">Carrito (<span id="cantidadcarrito">0</span></button>
+        <button id="botonpedidos">Mis pedidos</button>
+        <button id="botonadmin" class="oculto">Administracion</button>
+        <button id="botonacceso">Iniciar sesion</button>
+        <button id="botoncerrarsesion" class="oculto">Cerrar la sesión</button>
+    </nav>
+    <p id="mensajeUsuario">Bienvenido a mi tienda</p>
+      </header>
+    <main>
+        <section id="seccioncatalogo">
+            <h2>Catalogo de productos</h2>
+            <div class="filtros">
+                 <input type="text" id="buscarproducto" placeholder="Buscar productos">
+                 <select id="filtrocategoria">
+                    <option value="">Todas las categorias</option>
+                 </select>
+                 <button id="botonbuscar">Buscar</button>
+            </div>
+            <div id="listaproductos" class="productos">
+                <p>Cargando los productos...</p>
+            </div>
+        </section>
+        <section id="seccionpedidos" class="oculto">
+            <h2>Mis pedidos</h2>
+            <div class="listapedidos"></div>
+            </section>
+
+        <section id="seccionacceso" class="oculto">
+            <h2>Acceso a la cuenta</h2>
+            <div class="formularios">
+            <form id="formlogin" class="tarjeta">
+            <h3>Iniciar sesion</h3>
+            <input type="email" id="loginemail" placeholder="Correo electronico" required>
+            <input type="password" id="loginpassword" placeholder="Contraseña" required>
+            <button type="submit">Ingresar</button>
+        </form>
+        <form id="formregistro" class="tarjeta">
+            <h3>Crear cuenta</h3>
+            <input type="text" id="registronombre" placeholder="Nombre completo" required>
+            <input type="email" id="registroemail" placeholder="Correo electronico" required>
+            <input type="password" id="registropassword" placeholder="Contraseña" required>
+            <button type="submit">Registrarme</button>
+        </form>
+            </div>
+            </section>
+        <section id="seccionadmin" class="oculto">
+            <h2>Panel de administracion</h2>
+        <form id="formularioproducto" class="tarjeta">
+            <h3>Agregar producto</h3>
+            <input type="text" id="nombreproducto" placeholder="Nombre" required>
+            <textarea id="productodescripcion" placeholder="Descripción" required></textarea>
+            <input type="number" id="productoprecio" placeholder="Precio" min="0.01" step="0.01" required>
+            <input type="text" id="productocategoria" placeholder="categoria" required>
+            <input type="number" id="productostock" placeholder="Stock" min="0" step="1" required>
+            <input type="url" id="productoimagen" placeholder="Url de la imagen">
+            <button type="submit">Guardar producto</button>
+        </form>
+        <h3>Administrar productos</h3>
+        <div id="listaadminproductos"></div>
+        <h3>Administrar pedidos</h3>
+        <div id="listaadminpedidos"></div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

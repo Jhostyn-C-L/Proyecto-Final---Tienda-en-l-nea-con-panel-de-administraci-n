@@ -1,0 +1,98 @@
+html{
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #e8f1f8;
+    color: #222;
+    font-family:'Times New Roman', Times, serif;
+    font-size: 18px;
+    margin: 0; 
+    padding: 0;
+}
+
+.encabezado{
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 2px 6px #00000018;
+    padding: 20px;
+
+}
+
+.encabezado h1 {
+    margin-top: 0;
+    font-size: 34px;
+}
+
+nav{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+main {
+    max-width: 1100px;
+    padding: 0 18px;
+    margin: 30px auto;
+    min-height: 65vh;
+}
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+input {
+    max-width: 100%;
+    font: inherit;
+    border: 1px solid #aaa;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+button{
+    background-color: #111;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    margin: 8px;
+    border-radius: 7px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:hover { 
+background-color: #444;
+}
+
+#listaproductos{
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+#listaproductos li{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #f1f4f7;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+#listaproductos span{
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+#listaproductos .completado{
+    color: gray;
+    text-decoration: line-through;
+}
+
+#listaproductos button{
+    padding: 8px 12px;
+    margin: 0;
+}
