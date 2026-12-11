@@ -15,8 +15,8 @@ app.use(cors())
 app.use(express.json())
 
 //Las rutas de la API
-app.use('/productos', require('./routes/productoRoutes'))
-app.use('/auth', require('./routes/authRoutes'))
+app.use('/productos', productoRoutes)
+app.use('/auth', authRoutes)
 app.use('/pedidos', pedidoRoutes)
 
 //Conectar con MongoDB y iniciar el servidor
