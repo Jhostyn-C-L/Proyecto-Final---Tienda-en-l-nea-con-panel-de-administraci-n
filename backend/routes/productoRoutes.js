@@ -4,7 +4,7 @@ const router = express.Router()
 const productoController = require('../controllers/productoController')
 const {verificarToken, verificarAdmin} = require('../middlewares/auth')
 
-//Aqui estan las rutas publicas
+//Aqui estan las rutas publicas 
 router.get('/', productoController.obtenerProductos)
 router.get('/:id', productoController.obtenerProducto)
 
