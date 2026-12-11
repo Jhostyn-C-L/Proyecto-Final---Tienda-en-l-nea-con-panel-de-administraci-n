@@ -1,7 +1,7 @@
 const Pedido = require('../models/Pedido')
 const Producto = require('../models/Producto')
 
-//Aqui se crea el pedido (el total se calcula con los precios de la base de datos, no con los del navegador)
+//Aqui se crea el pedido (osea, el total se calcula con los precios de la base de datos, no con los del navegador)
 exports.crearPedido = async (req, res) => {
     try {
         const {items} = req.body || {}

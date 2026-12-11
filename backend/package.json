@@ -1,7 +1,7 @@
 {
   "name": "tienda-en-linea-backend",
   "version": "1.0.0",
-  "description": "Backend de la tienda en linea con panel de administracion (Node.js, Express, MongoDB y JWT)",
+  "description": "Backend de la tienda en linea con panel de administracion con Node.js, Express, MongoDB y JWT",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",

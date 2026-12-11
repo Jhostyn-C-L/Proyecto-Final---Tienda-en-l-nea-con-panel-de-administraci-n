@@ -1,4 +1,4 @@
-//Direccion del backend (debe estar corriendo con npm run dev)
+//Direccion del backend el cual debe estar corriendo con npm run dev
 const API = 'http://localhost:3000'
 
 let token = localStorage.getItem('token') || ''

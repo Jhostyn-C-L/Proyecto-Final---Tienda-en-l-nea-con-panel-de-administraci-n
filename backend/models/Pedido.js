@@ -1,6 +1,6 @@
 const mongoose = require('mongoose')
 
-//Este es el esquema del pedido: usuario que lo hizo, productos (con nombre, precio y cantidad), total, estado y fecha
+//Este es el esquema del pedido con usuario que lo hizo, productos (con nombre, precio y cantidad), total, estado y fecha
 const pedidoSchema = new mongoose.Schema({
     usuario: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', required: true},
     items: [{

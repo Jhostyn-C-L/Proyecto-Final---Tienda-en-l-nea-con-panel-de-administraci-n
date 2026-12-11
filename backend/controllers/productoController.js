@@ -1,6 +1,6 @@
 const Producto = require('../models/Producto')
 
-//Esta funcion evita que los caracteres especiales de la busqueda se interpreten como una expresion regular
+//Esta funcion sirve para evitar que los caracteres especiales de la busqueda se interpreten como una expresion regular
 const escaparTexto = texto => texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 //Aqui se obtienen los productos con busqueda por nombre y filtro por categoria

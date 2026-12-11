@@ -1,6 +1,6 @@
 const mongoose = require('mongoose')
 
-//Este es el esquema del producto: todos los campos son obligatorios, el precio debe ser mayor que 0 y el stock un entero no negativo
+//Este es el esquema del producto donde todos los campos son obligatorios, el precio debe ser mayor que 0 y el stock un entero no negativo
 const productoSchema = new mongoose.Schema({
     nombre: { type: String, required: true, trim: true },
     descripcion: { type: String, required: true },

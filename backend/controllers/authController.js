@@ -6,7 +6,7 @@ const jwt = require('jsonwebtoken')
 //Aqui se registra al usuario (siempre como cliente)
 exports.registrar = async (req, res) => {
     try {
-        //Se reciben los datos del usuario y se valida que no falte ninguno con codigo 400
+        //Se reciben los datos del usuario y se valida que no falte ninguno con el codigo 400
         const {nombre, email, password} = req.body || {}
         if (!nombre || !email || !password) {
             return res.status(400).json({mensaje: 'Todos los campos son obligatorios'})

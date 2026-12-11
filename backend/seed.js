@@ -5,7 +5,7 @@ const Producto = require('./models/Producto')
 const Usuario = require('./models/Usuario')
 const Pedido = require('./models/Pedido')
 
-//Aqui estan los productos de prueba (con imagen por URL publica)
+//Aqui estan los productos de prueba con la imagen por URL publica
 const productos = [
     {
         nombre: 'Mouse inalambrico', descripcion: 'Mouse optico con 6 botones',

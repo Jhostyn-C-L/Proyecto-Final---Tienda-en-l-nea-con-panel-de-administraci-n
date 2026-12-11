@@ -1,6 +1,6 @@
 const mongoose = require('mongoose')
 
-//Este es el esquema del usuario con nombre, email unico, contraseña (encriptada), rol y fecha de registro
+//Este es el esquema del usuario que contiene nombre, email unico, contraseña (encriptada), rol y fecha de registro
 const usuarioSchema = new mongoose.Schema({
     nombre: {
         type: String,

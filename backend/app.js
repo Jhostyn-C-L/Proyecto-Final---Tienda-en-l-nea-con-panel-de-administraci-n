@@ -1,4 +1,4 @@
-//Aqui se cargan las variables de entorno del archivo .env
+//Aqui se cargan las variables de entorno del archivo  .env
 require('dotenv').config()
 
 //Express para el servidor, Mongoose para conectar con MongoDB y cors para permitir las peticiones del frontend

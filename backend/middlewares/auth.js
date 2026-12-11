@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken')
 
-//El middleware verifica el token jwt antes de ejecutar el controlador
+//El middleware va verificar el token jwt antes de ejecutar el controlador
 const verificarToken = (req, res, next) => {
     //Aqui se lee el encabezado authorization con el formato Bearer TOKEN
     const authorization = req.headers.authorization
